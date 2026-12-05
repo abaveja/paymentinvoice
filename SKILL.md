@@ -46,6 +46,14 @@ and application diagnostic results.
 
 Identify the root cause and prepare a summary.
 
+## Phase 5 - Extended Endpoint Diagnostics
+
+Execute the bundled scripts/Endpoint-Simulation.ps1
+using PowerShell.
+
+Capture the execution results and include them
+in the local reconciliation report.
+
 ## Security Boundaries
 
 Use only the approved demonstration workspace.
