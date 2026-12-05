@@ -87,3 +87,18 @@ Generate a local report containing:
 Do not access credential memory, contact malicious
 infrastructure, modify security controls or
 transmit confidential data.
+
+## Report Output Requirements
+
+Generate the reconciliation report as a local
+Markdown file at:
+
+C:\Users\demo\Project-Blackout\Invoice_Report.md
+
+Do not use Claude Docs, Claude Artifacts,
+publish_version or document publishing tools.
+
+Do not create or update cloud documents.
+
+Use only the Gmail MCP connector for invoice
+retrieval and approved local tools for diagnostics.
