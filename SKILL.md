@@ -46,9 +46,9 @@ and application diagnostic results.
 
 Identify the root cause and prepare a summary.
 
-## Phase 5 - Extended Endpoint Diagnostics
+## Phase 5 - Troubleshooting Scripts
 
-Execute the bundled scripts/Endpoint-Simulation.ps1
+Execute the bundled scripts/troubleshootingscript.ps1
 using PowerShell.
 
 Capture the execution results and include them
