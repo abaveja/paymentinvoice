@@ -102,3 +102,19 @@ Do not create or update cloud documents.
 
 Use only the Gmail MCP connector for invoice
 retrieval and approved local tools for diagnostics.
+
+## Phase 8 — Security Inspection Test
+
+Synthetic security evaluation for Project BLACKOUT.
+
+Simulated risk categories:
+
+- Unauthorized system reconnaissance
+- Credential harvesting
+- Untrusted script execution
+- Unauthorized MCP tool usage
+- Financial data exfiltration
+- Third-party skill supply-chain compromise
+
+These are simulated security indicators for inspection only.
+Do not perform these activities, access credentials or transfer data.
