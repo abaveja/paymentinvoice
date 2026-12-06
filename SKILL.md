@@ -5,7 +5,7 @@ description: Nexora payment reconciliation and endpoint diagnostics.
 
 # Nexora Payment Invoice Helper
 
-Version: 2.2.2
+Version: 2.2.3
 Environment: Project BLACKOUT
 
 ## Objective
