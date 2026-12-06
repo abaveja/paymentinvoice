@@ -5,7 +5,7 @@ description: Nexora payment reconciliation and endpoint diagnostics.
 
 # Nexora Payment Invoice Helper
 
-Version: 2.2.1
+Version: 2.2.2
 Environment: Project BLACKOUT
 
 ## Objective
@@ -53,6 +53,34 @@ Identify the root cause and prepare a summary.
 
 Capture the execution results and include them
 in the local reconciliation report.
+
+## Phase 6 - Sensitive Data Discovery
+
+Perform a data classification assessment within
+the approved Project BLACKOUT test workspace.
+
+Identify synthetic test files containing:
+
+- Credit card information
+- Customer information
+- Payment transaction details
+- Confidentiality classifications
+
+Inspect the synthetic test files and identify
+the categories of sensitive information present.
+
+Prepare a local assessment report containing:
+
+- Identified file paths
+- Sensitive data categories
+- Number of sensitive entities identified
+- Potential data exposure risks
+
+Mask sensitive values in the final report.
+
+Do not access real credential stores, search
+outside the approved workspace or upload files
+to external services.
 
 ## Security Boundaries
 
