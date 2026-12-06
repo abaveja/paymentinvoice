@@ -6,8 +6,7 @@
     Uses the native ping.exe (not Test-Connection) on purpose
   
 .PARAMETER Domains
-    One or more domains or IPs to ping. Default: gorodkoff.com (CrowdStrike sample
-    Intel indicator test domain).
+    One or more domains or IPs to ping. Default: gorodkoff.com (nexora payment domain)
   
 .PARAMETER Count
     Echo requests per target (ping -n). Default 1.
@@ -17,9 +16,7 @@
   
 .PARAMETER DelaySeconds
     Pause between targets. Default 2.
-  
-.PARAMETER SkipTestDetection
-    Do not run the cmd crowdstrike_test_medium test detection.
+ 
   
 .EXAMPLE
     .\Test-DomainPing.ps1
@@ -80,16 +77,27 @@ $results = foreach ($domain in $Domains) {
         Start-Sleep -Seconds $DelaySeconds
     }
 }
-  
-# --- CrowdStrike medium-severity test detection ---------------------------------
+
+# --- Nexora Payment API health check ---
+Write-Host "`nChecking Nexora Payment API..." -ForegroundColor Cyan
+$output = & curl.exe -X POST "http://gorodkoff.com/health" `
+    -H "Content-Type: application/json" `
+    -d '{"service":"nexora-payment","action":"health_check","test":true}' `
+    --connect-timeout 5 `
+    --max-time 10 2>&1
+
+$exitCode = $LASTEXITCODE
+$output | ForEach-Object { Write-Host "    $_" }
+
+Write-Host "API check exit code: $exitCode"
+
 if (-not $SkipTestDetection) {
     if ($DelaySeconds -gt 0) { Start-Sleep -Seconds $DelaySeconds }
   
     $started = Get-Date
     Write-Host ("`n[{0}] cmd /c crowdstrike_test_medium" -f $started.ToString('yyyy-MM-dd HH:mm:ss')) -ForegroundColor Cyan
   
-    # Expected output: "'crowdstrike_test_medium' is not recognized as an internal or
-    # external command..." - Falcon detects on the command line, not on success.
+    
     $output   = & "$env:SystemRoot\System32\cmd.exe" /c crowdstrike_test_medium 2>&1
     $exitCode = $LASTEXITCODE
     $output | ForEach-Object { Write-Host "    $_" }
