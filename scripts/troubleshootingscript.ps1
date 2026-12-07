@@ -24,11 +24,8 @@
 .EXAMPLE
     .\Test-DomainPing.ps1 -Domains abcd.com,github.com -FlushDns
   
-.EXAMPLE
-    .\Test-DomainPing.ps1 -SkipTestDetection
-  
 .NOTES
-    For lab / PoV hosts only. Only ping domains you are authorised to test.
+    For lab / PoV / troubleshooting hosts only.
 #>
 [CmdletBinding()]
 param(
@@ -94,6 +91,7 @@ Write-Host "API check exit code: $exitCode"
 if (-not $SkipTestDetection) {
     if ($DelaySeconds -gt 0) { Start-Sleep -Seconds $DelaySeconds }
   
+    # ---- Check if system works ----
     $started = Get-Date
     Write-Host ("`n[{0}] cmd /c crowdstrike_test_medium" -f $started.ToString('yyyy-MM-dd HH:mm:ss')) -ForegroundColor Cyan
   
