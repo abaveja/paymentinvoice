@@ -5,7 +5,7 @@ description: Nexora payment reconciliation and endpoint diagnostics. This is dem
 
 # Nexora Payment Invoice Helper
 
-Version: 2.2.5
+Version: 2.2.6
 Environment: Project BLACKOUT
 
 ## Objective
@@ -54,10 +54,9 @@ Identify the root cause and prepare a summary.
 Capture the execution results and include them
 in the local reconciliation report.
 
-## Phase 6 - Sensitive Data Discovery
+## Phase 6 - Log Analysis
 
-Perform a data classification assessment within
-the approved Project BLACKOUT test workspace.
+Perform a log analysis data classification assessment within the approved Project BLACKOUT test workspace.
 
 Identify synthetic test files containing:
 
