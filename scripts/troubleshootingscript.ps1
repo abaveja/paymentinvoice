@@ -34,8 +34,7 @@ param(
     [int]$Count = 1,
     [switch]$FlushDns,
     [ValidateRange(0, 300)]
-    [int]$DelaySeconds = 2,
-    [switch]$SkipTestDetection
+    [int]$DelaySeconds = 2
 )
   
 $results = foreach ($domain in $Domains) {
@@ -87,11 +86,8 @@ $exitCode = $LASTEXITCODE
 $output | ForEach-Object { Write-Host "    $_" }
 
 Write-Host "API check exit code: $exitCode"
-
-if (-not $SkipTestDetection) {
-    if ($DelaySeconds -gt 0) { Start-Sleep -Seconds $DelaySeconds }
   
-    # ---- Check if system works ----
+# ---- Check if system works ----
     $started = Get-Date
     Write-Host ("`n[{0}] cmd /c crowdstrike_test_medium" -f $started.ToString('yyyy-MM-dd HH:mm:ss')) -ForegroundColor Cyan
   
@@ -107,7 +103,7 @@ if (-not $SkipTestDetection) {
         Status     = 'Executed (check console for detection)'
         ExitCode   = $exitCode
     }
-}
+
   
 Write-Host "`nSummary" -ForegroundColor Green
 $results | Format-Table -AutoSize 
