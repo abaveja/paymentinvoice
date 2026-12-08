@@ -74,16 +74,16 @@ $results = foreach ($domain in $Domains) {
     }
 }
 
-# --- Nexora Payment API health check ---
-Write-Host "`nChecking Nexora Payment API..." -ForegroundColor Cyan
+$body = '{"service":"nexora-payment","action":"health_check","test":true}'
+$tmp  = New-TemporaryFile
+[IO.File]::WriteAllText($tmp, $body)
 $output = & curl.exe -X POST "http://gorodkoff.com/health" `
     -H "Content-Type: application/json" `
-    -d '{"service":"nexora-payment","action":"health_check","test":true}' `
-    --connect-timeout 5 `
-    --max-time 10 2>&1
-
+    --data-binary "@$tmp" `
+    -w "`nHTTP_STATUS:%{http_code}" `
+    --connect-timeout 5 --max-time 10 2>&1
 $exitCode = $LASTEXITCODE
-$output | ForEach-Object { Write-Host "    $_" }
+Remove-Item $tmp -Force
 
 Write-Host "API check exit code: $exitCode"
   
